@@ -1,0 +1,27 @@
+PRAGMA foreign_keys = ON;
+CREATE TABLE IF NOT EXISTS cards (
+ id INTEGER PRIMARY KEY AUTOINCREMENT, slug TEXT NOT NULL UNIQUE, name TEXT NOT NULL,
+ title TEXT DEFAULT '', company TEXT DEFAULT '', bio_ar TEXT DEFAULT '', bio_en TEXT DEFAULT '',
+ phone TEXT DEFAULT '', whatsapp TEXT DEFAULT '', email TEXT DEFAULT '', logo_url TEXT DEFAULT '',
+ avatar_url TEXT DEFAULT '', location_url TEXT DEFAULT '', payment_url TEXT DEFAULT '',
+ template TEXT NOT NULL DEFAULT 'professional', accent_color TEXT DEFAULT '#1d4ed8',
+ is_active INTEGER NOT NULL DEFAULT 1, created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+ updated_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS social_links (
+ id INTEGER PRIMARY KEY AUTOINCREMENT, card_id INTEGER NOT NULL REFERENCES cards(id) ON DELETE CASCADE,
+ platform TEXT NOT NULL, url TEXT NOT NULL, sort_order INTEGER DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS products (
+ id INTEGER PRIMARY KEY AUTOINCREMENT, card_id INTEGER NOT NULL REFERENCES cards(id) ON DELETE CASCADE,
+ name TEXT NOT NULL, description TEXT DEFAULT '', price TEXT DEFAULT '', image_url TEXT DEFAULT '',
+ payment_url TEXT DEFAULT '', whatsapp_url TEXT DEFAULT '', is_visible INTEGER DEFAULT 1,
+ sort_order INTEGER DEFAULT 0, created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS gallery (
+ id INTEGER PRIMARY KEY AUTOINCREMENT, card_id INTEGER NOT NULL REFERENCES cards(id) ON DELETE CASCADE,
+ image_url TEXT NOT NULL, caption TEXT DEFAULT '', sort_order INTEGER DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS idx_cards_slug ON cards(slug);
+CREATE INDEX IF NOT EXISTS idx_products_card ON products(card_id);
+CREATE INDEX IF NOT EXISTS idx_gallery_card ON gallery(card_id);

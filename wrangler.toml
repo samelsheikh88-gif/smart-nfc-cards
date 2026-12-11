@@ -1,0 +1,12 @@
+name = "smart-nfc-cards"
+main = "src/index.js"
+compatibility_date = "2026-12-11"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "smart-nfc-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "smart-nfc-media"
