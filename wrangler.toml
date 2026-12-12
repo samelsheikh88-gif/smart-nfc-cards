@@ -10,4 +10,3 @@ database_id = "2f6382d8-5502-43ff-a42d-64e742eb4003"
 [[r2_buckets]]
 binding = "MEDIA"
 bucket_name = "smart-nfc-media"
-2f6382d8-5502-43ff-a42d-64e742eb4003
