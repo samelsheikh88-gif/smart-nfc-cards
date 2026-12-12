@@ -5,7 +5,7 @@ compatibility_date = "2026-12-11"
 [[d1_databases]]
 binding = "DB"
 database_name = "smart-nfc-db"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "2f6382d8-5502-43ff-a42d-64e742eb4003"
 
 [[r2_buckets]]
 binding = "MEDIA"
